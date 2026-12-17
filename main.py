@@ -14,13 +14,13 @@ class timer_app():
         self.time_label=tk.Label(self.root,text="0",font=("Comfortaa",48))
         self.time_label.pack()
 
-        self.start_button=tk.Button(self.root,text="Start",command=self.start)
+        self.start_button=tk.Button(self.root,text="Start",command=self.start, width=10, height=1)
         self.start_button.pack()
 
-        self.stop_button=tk.Button(self.root,text="Stop",command=self.stop)
+        self.stop_button=tk.Button(self.root,text="Stop",command=self.stop, width=10, height=1)
         self.stop_button.pack()
 
-        self.reset_button=tk.Button(self.root,text="Reset",command=self.reset)
+        self.reset_button=tk.Button(self.root,text="Reset",command=self.reset, width=10, height=1)
         self.reset_button.pack()
 
     def update_time(self):
