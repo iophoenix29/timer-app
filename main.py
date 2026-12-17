@@ -17,6 +17,7 @@ class timer_app():
         notebook=ttk.Notebook(self.root)
         notebook.pack(fill="both", expand=True)
 
+        # Tabs
         stopwatch_tab=ttk.Frame(notebook)
         countdown_tab=ttk.Frame(notebook)
         notebook.add(stopwatch_tab, text="Stopwatch")
@@ -67,6 +68,7 @@ class timer_app():
         countdown_reset_button=tk.Button(countdown_tab,text="Reset",command=self.reset_countdown,width=10,height=1)
         countdown_reset_button.pack(pady=2)
 
+    # Stopwatch
     def update_time(self):
         if self.running:
             # Add 1 second
@@ -76,6 +78,7 @@ class timer_app():
             # Wait 1 second and call update_time again
             self.root.after(1000,self.update_time)
 
+    # Stopwatch and Countdown
     def format_time(self):
         # Calculate hours, minutes, and seconds
         hours, remainder = divmod(self.time, 3600)
@@ -83,12 +86,14 @@ class timer_app():
         
         return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
+    # Countdown
     def format_countdown_time(self):
         # Convert countdown seconds into an HH:MM:SS display.
         hours, remainder = divmod(self.countdown_time, 3600)
         minutes, seconds = divmod(remainder, 60)
         return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
+    # Countdown
     def parse_time(self, value):
         # Validate the entered HH:MM:SS value and convert it to seconds.
         parts=value.strip().split(":")
@@ -101,6 +106,7 @@ class timer_app():
 
         return hours * 3600 + minutes * 60 + seconds
 
+    # Countdown
     def set_countdown(self):
         # Apply the time entered by the user to the countdown.
         if self.countdown_running:
@@ -114,6 +120,7 @@ class timer_app():
 
         self.countdown_label.config(text=self.format_countdown_time())
 
+    # Countdown
     def update_countdown(self):
         # Decrease the countdown once per second and show an alert at zero.
         if not self.countdown_running:
@@ -128,6 +135,7 @@ class timer_app():
         self.countdown_label.config(text=self.format_countdown_time())
         self.root.after(1000, self.update_countdown)
 
+    # Countdown
     def start_countdown(self):
         # Start the countdown, loading the entered time when needed.
         if not self.countdown_running:
@@ -143,10 +151,12 @@ class timer_app():
                 self.countdown_running=True
                 self.update_countdown()
 
+    # Countdown
     def stop_countdown(self):
         # Pause the countdown without changing the remaining time.
         self.countdown_running=False
 
+    # Countdown
     def reset_countdown(self):
         # Restore the countdown to its default five-minute value.
         self.countdown_running=False
@@ -155,15 +165,18 @@ class timer_app():
         self.time_entry.insert(0, "00:05:00")
         self.countdown_label.config(text="00:05:00")
 
+    # Stopwatch
     def start(self):
         if not self.running:
             self.running=True
             self.update_time()
 
+    # Stopwatch
     def stop(self):
         if self.running:
             self.running=False
 
+    # Stopwatch
     def reset(self):
         self.time=0
         self.time_label.config(text="00:00:00")
