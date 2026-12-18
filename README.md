@@ -22,7 +22,8 @@ You can check if you have the correct versions of python and tkinter installed. 
 
 ## Authors
 
-* made by iophoenix with some help from copilot
+* made by iophoenix
+* some help from copilot
 
 ## Acknowledgments
 
