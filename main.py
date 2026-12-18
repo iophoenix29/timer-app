@@ -97,10 +97,14 @@ class timer_app():
     def parse_time(self, value):
         # Validate the entered HH:MM:SS value and convert it to seconds.
         parts=value.strip().split(":")
+        
+        # Check if the input has exactly three parts (HH, MM, SS)
         if len(parts) != 3:
             raise ValueError
 
         hours, minutes, seconds = (int(part) for part in parts)
+        
+        # Validate the time values
         if hours < 0 or minutes < 0 or seconds < 0 or minutes >= 60 or seconds >= 60:
             raise ValueError
 
