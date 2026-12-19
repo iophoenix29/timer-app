@@ -50,3 +50,8 @@ You can check if you have the correct versions of python and tkinter installed. 
 
 * [cs50](https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science), for helping me learn basics of programming and problem solving
 * [stack overflow](https://stackoverflow.com) for helping me with weird issues with tkinter
+
+## Plans for the future
+
+* Handling for a too large number of hours in the countdown mode
+* Quick timers
