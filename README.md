@@ -10,15 +10,68 @@ This is a simple timer built in python with tkinter. There are 2 tabs with the f
 
 ### Stopwatch mode
 
-The start button start the timer for the mode. The timer counts up every second. The stop button stops the timer. Pressing start after stopping continues the time from when it was stopped. However, it doesn't account for milliseconds so it acts as if the timer was stopped on the exact second shown. The reset button sets the timer back to the default value being 00:00:00.
+The stopwatch is available in the first, default tab and measures elapsed time in whole seconds. It begins at `00:00:00` and displays the time in `HH:MM:SS` format, so `01:30:15` represents one hour, 30 minutes, and 15 seconds.
+
+* **Start:** Begins counting up from the displayed time. If the stopwatch is already running, additional presses do not start duplicate timers.
+* **Stop:** Pauses the stopwatch without changing the elapsed time. Pressing **Start** resumes counting from the currently displayed second.
+* **Reset:** Stops the stopwatch and immediately restores the display to `00:00:00`, clearing any elapsed time.
+
+The stopwatch updates once per second and does not track or retain milliseconds. Resume and stop actions therefore use the exact whole-second value shown on the display.
 
 ### Countdown mode
 
-The countdown mode features an input box where you can type in the desired time as HH:MM:SS, which isn't in the stopwatch mode. If the time is typed in incorrectly there will be a popup with an error message saying 'Enter a time as HH:MM:SS'. The hours, minutes and seconds in the input have to be integers or else an error will show. The inputted minutes and seconds need to have a value which is less than 60 or else an error will be shown. The start button starts the timer and it counts down every second. The stop button stops timer without resetting it. Pressing the start button after the stop button doesn't reset the timer and continues it from where it was left off. However, same as with the stopwatch mode the timer doesn't account for milliseconds so it acts as if the timer was stopped on the exact second shown. The set button in the countdown mode sets the countdown time to the time in the input box after checking it's valid. The reset button sets the time to the default 5 minutes or 00:05:00.
+The countdown is available in the second tab and starts at the default value of `00:05:00`. An input box above the display lets you enter a duration in `HH:MM:SS` format, such as `01:30:15` for one hour, 30 minutes, and 15 seconds.
+
+When entering a time, use three colon-separated integer values:
+
+* Hours must be zero or greater.
+* Minutes must be between `00` and `59`.
+* Seconds must be between `00` and `59`.
+
+If a value is missing, is not an integer, contains negative values, or uses invalid minute or second values, the app displays an error with the instruction: `Enter a time as HH:MM:SS.`
+
+* **Set:** Applies the valid time from the input box to the countdown display. The Set button cannot change a countdown while it is running.
+* **Start:** Begins decreasing the countdown once per second. If the remaining time is zero, Start first loads and validates the time from the input box.
+* **Stop:** Pauses the countdown without changing or resetting the remaining time. Pressing **Start** resumes from the displayed second.
+* **Reset:** Stops the countdown and restores it to the default value of `00:05:00`.
+
+The countdown updates in whole seconds and does not account for milliseconds. When it reaches `00:00:00`, it stops automatically and displays a `Time is up!` notification.
 
 ### Layout
 
-The layout for both modes of the timer is a singular column with the time display and buttons. For the stopwatch mode the top element is the time display itself while for the countdown mode it is the input box for the time. The buttons are below the time display for both the countdown and stopwatch modes.
+The app window contains a tabbed notebook that expands to fill the available window area. The notebook switches between one stopwatch tab and one countdown tab, while keeping both tabs on a simple, vertically stacked layout.
+
+| Window area | Widget | Position |
+| --- | --- | --- |
+| Main window | Title: `Timer` | Window title bar |
+| Main window | Tabbed notebook | Fills the window |
+| Notebook | Stopwatch tab | First tab, selected by default |
+| Notebook | Countdown tab | Second tab |
+
+#### Stopwatch layout
+
+The stopwatch uses a single centered column. The elapsed-time label appears first, followed by the three controls in order.
+
+| Position | Widget | Text or default |
+| ---: | --- | --- |
+| 1 | Time label | `00:00:00` |
+| 2 | Start button | `Start` |
+| 3 | Stop button | `Stop` |
+| 4 | Reset button | `Reset` |
+
+#### Countdown layout
+
+The countdown also uses a single column. The time-entry label and input field appear above the countdown display, and the controls appear beneath it.
+
+| Position | Widget | Text or default |
+| ---: | --- | --- |
+| 1 | Input label | `Set time (HH:MM:SS)` |
+| 2 | Time entry | `00:05:00` |
+| 3 | Countdown label | `00:05:00` |
+| 4 | Set button | `Set` |
+| 5 | Start button | `Start` |
+| 6 | Stop button | `Stop` |
+| 7 | Reset button | `Reset` |
 
 ## Getting started
 
